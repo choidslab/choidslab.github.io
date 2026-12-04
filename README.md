@@ -5,7 +5,7 @@ Personal academic website of **Doo-Seop Choi** — AI × Cybersecurity researche
 site, structured like a research-lab homepage so it can later grow into the
 DAIS Lab site.
 
-Live at: <https://choidslab.github.io>
+Live at: <https://dschoi.dslab.kr>
 
 ## Stack
 

@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://choidslab.github.io',
+  site: 'https://dschoi.dslab.kr',
   base: '/',
   trailingSlash: 'ignore',
   integrations: [sitemap()],

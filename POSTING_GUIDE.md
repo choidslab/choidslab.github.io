@@ -18,7 +18,7 @@ src/content/blog/
 
 ```
 src/content/blog/2026-09-01-my-new-post.md
-→ https://choidslab.github.io/blog/2026-09-01-my-new-post/
+→ https://dschoi.dslab.kr/blog/2026-09-01-my-new-post/
 ```
 
 ### 프론트매터 템플릿

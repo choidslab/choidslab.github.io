@@ -27,7 +27,7 @@ export const SITE = {
   },
 
   /** Deployed URL. */
-  url: 'https://choidslab.github.io',
+  url: 'https://dschoi.dslab.kr',
 
   /** Contact emails — first entry is primary. Replace the Hanyang
    *  address later by editing this array only. */
