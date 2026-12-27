@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+
+/* The PDF link lives in `cvUrl` (src/config/site.ts). While it is empty this
+   page shows a notice; once set, the CV menu skips this page and opens the PDF. */
+const description = `Curriculum vitae of ${SITE.siteName}.`;
+---
+
+<Base title="CV" description={description}>
+  <section class="section">
+    <div class="container">
+      <span class="kicker">// CV</span>
+      <h1>Curriculum Vitae</h1>
+      {
+        SITE.cvUrl ? (
+          <>
+            <p class="cv-lead">My CV is available as a PDF file.</p>
+            <a
+              class="btn btn-primary"
+              href={SITE.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open CV (PDF)
+            </a>
+          </>
+        ) : (
+          <>
+            <p class="cv-lead">
+              The PDF version of my CV will be available here soon. Until then,
+              please contact me for a copy.
+            </p>
+            <a class="btn btn-primary" href="/contact/">
+              Contact
+            </a>
+          </>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cv-lead {
+    max-width: var(--prose-width);
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 1.6rem;
+  }
+</style>

@@ -36,8 +36,9 @@ src/
 ├── content.config.ts     # collection schemas (blog, news)
 ├── data/
 │   ├── publications.ts   # publication list (typed)
+│   ├── datasets.ts       # public datasets, listed on the Publications page
 │   ├── research.ts       # research areas
-│   └── cv.ts             # education, experience, certifications
+│   └── cv.ts             # education, certifications, interests
 ├── layouts/Base.astro    # shared layout (head, header, footer, theme init)
 ├── components/           # Header, Footer, ThemeToggle
 ├── pages/                # one .astro file per route
@@ -60,5 +61,7 @@ DAIS Lab site) means editing that single file:
 
 - `siteName`, `tagline` — header, browser tab, hero
 - `emails` — first entry is the primary contact address
+- `credential` — degree line shown on Home, About, and Contact
+- `cvUrl` — CV PDF link (e.g. Google Drive); when set, the CV menu opens it directly
 - `nav` — add/remove menu items (create a matching file in `src/pages/`)
 - `lab` — future lab branding (`useLabBranding` flag)

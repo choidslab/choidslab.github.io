@@ -1,5 +1,7 @@
 /**
- * Research areas — the three pillars shown on Home and Research pages.
+ * Research interests shown on the Home and Research pages.
+ * 01-02 are backed by publications; 03-04 are planned directions.
+ * Keep the wording of planned items as interests, not results.
  */
 
 export interface ResearchArea {
@@ -9,37 +11,49 @@ export interface ResearchArea {
   short: string; // one-line summary for cards
   description: string; // full paragraph for the Research page
   keywords: string[];
+  link?: { label: string; href: string }; // optional link after the description
 }
 
 export const researchAreas: ResearchArea[] = [
   {
-    id: 'malware-detection',
+    id: 'malicious-documents',
     index: '01',
-    title: 'AI-based Malware Detection',
+    title: 'Malicious Document Detection',
     short:
-      'Machine learning–driven detection of non-executable and document-based malware (PDF, HWP, Office), robust to how threats evolve over time.',
+      'Machine learning-based detection of malicious PDF files, with attention to how their features change over time.',
     description:
-      'Attackers increasingly deliver malware through everyday document formats rather than executables. This research designs data-driven detection pipelines for non-executable malware — feature engineering from file structure and embedded content, temporal analysis of how malicious samples drift over the years, and ensemble models that stay accurate as threats evolve. Representative work includes a temporal classification framework for malicious PDF detection published in Applied Soft Computing.',
-    keywords: ['Document Malware', 'PDF/HWP/Office', 'Concept Drift', 'Feature Engineering', 'Ensemble Learning'],
+      'Malware is often delivered through document files rather than executables. My work in this area focuses on PDF. In a paper published in Applied Soft Computing, we compared old and recent malicious PDF files, found that a model trained on old samples performed worse on recent ones, and added 12 features to a 31-feature baseline to detect recent malicious PDF files. A sample of the feature data is publicly available as MalPDF-EFS.',
+    link: { label: 'View dataset', href: '/publications/#datasets' },
+    keywords: ['Malicious PDF', 'Temporal Analysis', 'Feature Engineering', 'Machine Learning'],
   },
   {
-    id: 'llm-security',
+    id: 'network-traffic',
     index: '02',
-    title: 'LLM-driven Security Analysis',
+    title: 'Malicious Network Traffic Detection',
     short:
-      'Applying large language models to understand file context and semantics — moving detection beyond static signatures toward contextual threat analysis.',
+      'Deep learning-based network intrusion detection using image representations of traffic features.',
     description:
-      'Large language models can read a file the way an analyst does: understanding embedded scripts, URLs, and document context together. This research explores LLM-based analysis of non-executable files — contextual malicious-intent detection, explanation of why a sample is flagged, and hybrid pipelines that combine lightweight ML triage with LLM-level deep inspection for practical deployment.',
-    keywords: ['Large Language Models', 'Contextual Detection', 'Explainable Security', 'Hybrid Pipelines'],
+      'This work applies deep learning to network intrusion detection. In a paper published in Applied Sciences, we converted traffic features into images for a CNN classifier, used label encoding and information gain to reduce the feature dimensions, and evaluated the method on the NSL-KDD dataset.',
+    keywords: ['Intrusion Detection', 'CNN', 'Feature Selection', 'NSL-KDD'],
   },
   {
-    id: 'trustworthy-ai',
+    id: 'llm-malware-detection',
     index: '03',
-    title: 'Trustworthy AI for Security',
+    title: 'LLM-based Detection of Non-executable Malware',
     short:
-      'Making security AI reliable: adversarial robustness, interpretability, and safety of the models we deploy to defend systems.',
+      'Applying large language models to the detection of malicious non-executable files. A direction I plan to pursue.',
     description:
-      'A detection model is itself an attack surface. This research studies the trustworthiness of AI used in security — robustness against adversarial evasion, interpretability of model decisions (SHAP, feature attribution), data-quality and leakage auditing, and ultimately the safety and reliability of AI models themselves as they take on larger roles in defense.',
-    keywords: ['Adversarial Robustness', 'Interpretability (XAI)', 'Model Safety', 'Evaluation & Auditing'],
+      'I plan to study whether large language models can help detect malicious non-executable files by using the text, scripts, and URLs they contain together with structural features. Starting from PDF, I am interested in extending this to other document formats such as HWP/HWPX and Office files, and in the interpretability and robustness of the resulting detectors.',
+    keywords: ['Large Language Models', 'Non-executable Malware', 'Document Formats', 'Interpretability'],
+  },
+  {
+    id: 'agent-behavior',
+    index: '04',
+    title: 'Document-induced Anomalous Behavior in AI Agents',
+    short:
+      'Detecting abnormal agent behavior caused by the documents an AI agent reads. A direction I plan to pursue.',
+    description:
+      'AI agents read external documents and call tools based on what they contain, so instructions hidden in a document can change what an agent does. I plan to study how to detect such behavior, including indirect prompt injection carried in documents and anomalies in tool-call traces.',
+    keywords: ['AI Agent Security', 'Indirect Prompt Injection', 'Tool-call Traces', 'Anomaly Detection'],
   },
 ];

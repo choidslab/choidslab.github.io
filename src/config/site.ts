@@ -33,9 +33,16 @@ export const SITE = {
    *  address later by editing this array only. */
   emails: ['dschoi@dslab.kr', 'dslab0915@hanyang.ac.kr'],
 
-  /** Affiliation line used on About / Contact / footer. */
-  affiliation:
-    'Department of Computer Science, Hanyang University, Seoul, South Korea',
+  /** Degree line shown on Home / About / Contact.
+   *  When a new position starts, replace it with the position and
+   *  affiliation, and update the first sentence on Home and About
+   *  and the "Education" card title on Contact. */
+  credential: 'Ph.D. in Computer Science, Hanyang University',
+
+  /** CV PDF link (e.g. a Google Drive share URL).
+   *  Empty: the CV menu opens the /cv/ page with a short notice.
+   *  Set:   the CV menu opens this URL directly in a new tab. */
+  cvUrl: '' as string,
 
   /** Social / scholarly profiles. Add or remove freely. */
   socials: {
@@ -47,7 +54,7 @@ export const SITE = {
 
   /** SEO description. */
   description:
-    'Doo-Seop Choi — Ph.D. in Computer Science (Hanyang University). Research on AI-applied cybersecurity: malicious document detection, LLM-driven security analysis, and trustworthy AI.',
+    'Doo-Seop Choi, Ph.D. in Computer Science (Hanyang University). Research on malicious document detection and network intrusion detection, with interests in LLM-based malware detection and AI agent security.',
 
   /** Navigation. Order matters. To add a Members page later,
    *  add `{ label: 'Members', href: '/members' }` here and create
@@ -59,6 +66,7 @@ export const SITE = {
     { label: 'Publications', href: '/publications/' },
     { label: 'News', href: '/news/' },
     { label: 'Blog', href: '/blog/' },
+    { label: 'CV', href: '/cv/' }, // opens `cvUrl` directly once it is set
     { label: 'Contact', href: '/contact/' },
   ],
 } as const;

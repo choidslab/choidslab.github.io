@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
 
 const [primaryEmail, ...secondaryEmails] = SITE.emails;
-const description = `Contact ${SITE.siteName} — email, affiliation, and scholarly profiles. Open to research collaboration and discussion on AI-applied cybersecurity.`;
+const description = `Contact ${SITE.siteName} — email and scholarly profiles. Open to research collaboration and discussion on AI-applied cybersecurity.`;
 ---
 
 <Base title="Contact" description={description}>
@@ -41,9 +41,9 @@ const description = `Contact ${SITE.siteName} — email, affiliation, and schola
         </div>
 
         <div class="card contact-card">
-          <span class="kicker">// AFFILIATION</span>
-          <h2>Affiliation</h2>
-          <p class="affiliation-text">{SITE.affiliation}</p>
+          <span class="kicker">// EDUCATION</span>
+          <h2>Education</h2>
+          <p class="affiliation-text">{SITE.credential}</p>
         </div>
 
         <div class="card contact-card">

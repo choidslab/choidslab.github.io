@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
 import { researchAreas } from '../data/research';
 
-const description = `Research areas of ${SITE.siteName}: AI-based malware detection, LLM-driven security analysis, and trustworthy AI for security.`;
+const description = `Research interests of ${SITE.siteName}: malicious document detection, network intrusion detection, LLM-based detection of non-executable malware, and AI agent security.`;
 ---
 
 <Base title="Research" description={description}>
@@ -11,15 +11,11 @@ const description = `Research areas of ${SITE.siteName}: AI-based malware detect
     <div class="container">
       <header class="page-head">
         <span class="kicker">// RESEARCH</span>
-        <h1>Research</h1>
+        <h1>Research Interests</h1>
         <p class="intro">
-          My research sits at the intersection of artificial intelligence and
-          cybersecurity — building detection systems that learn, explaining
-          what they learn, and making sure they can be trusted. The work is
-          organized around three pillars: detecting malware that hides in
-          everyday documents, using large language models to analyze threats
-          the way a human analyst would, and hardening the AI itself against
-          the adversaries it faces.
+          My research applies machine learning and deep learning to
+          cybersecurity. The first two topics below are based on published
+          work. The other two are directions I plan to pursue next.
         </p>
       </header>
 
@@ -34,7 +30,15 @@ const description = `Research areas of ${SITE.siteName}: AI-based malware detect
               <div class="area-body">
                 <h2>{area.title}</h2>
                 <p class="area-short">{area.short}</p>
-                <p class="area-desc">{area.description}</p>
+                <p class="area-desc">
+                  {area.description}
+                  {area.link && (
+                    <>
+                      {' '}
+                      <a href={area.link.href}>{area.link.label} →</a>
+                    </>
+                  )}
+                </p>
                 <ul class="keywords" aria-label={`Keywords for ${area.title}`}>
                   {area.keywords.map((kw) => (
                     <li>

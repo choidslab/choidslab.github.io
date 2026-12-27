@@ -133,3 +133,17 @@ draft: true
 - **글이 안 보여요** → `draft: true`인지, `date` 형식이 `YYYY-MM-DD`인지 확인하세요.
 - **빌드가 실패해요** → 프론트매터의 따옴표/콜론 문법 오류가 대부분입니다. `npm run build`로 로컬에서 에러 메시지를 확인하세요.
 - **제목에 콜론(:)이 들어가요** → 제목 전체를 따옴표로 감싸세요: `title: 'AI: 다음 10년'`
+
+---
+
+## 6. CV 링크 연결
+
+`src/config/site.ts`의 `cvUrl`에 구글 드라이브 공유 링크를 넣고 push하면 됩니다.
+
+```ts
+cvUrl: 'https://drive.google.com/file/d/파일ID/view?usp=sharing' as string,
+```
+
+- 비어 있으면: CV 메뉴가 `/cv/` 안내 페이지로 연결됩니다.
+- 링크를 넣으면: CV 메뉴가 PDF를 새 탭에서 바로 엽니다.
+- 드라이브 공유 설정은 **링크가 있는 모든 사용자(뷰어)** 로 되어 있어야 합니다.

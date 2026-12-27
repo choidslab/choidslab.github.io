@@ -8,6 +8,17 @@ const withSlash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 const isActive = (href: string) =>
   href === '/' ? pathname === '/' : withSlash(pathname).startsWith(withSlash(href));
 
+/* The CV item points straight to the PDF once `SITE.cvUrl` is set. */
+const navItems = SITE.nav.map((item) => {
+  const external = item.href === '/cv/' && SITE.cvUrl !== '';
+  return {
+    label: item.label,
+    href: external ? SITE.cvUrl : item.href,
+    active: !external && isActive(item.href),
+    linkAttrs: external ? { target: '_blank', rel: 'noopener noreferrer' } : {},
+  };
+});
+
 const brand = SITE.lab.useLabBranding ? SITE.lab.name : SITE.siteName;
 ---
 
@@ -24,12 +35,13 @@ const brand = SITE.lab.useLabBranding ? SITE.lab.name : SITE.siteName;
     <nav aria-label="Main navigation">
       <ul>
         {
-          SITE.nav.map((item) => (
+          navItems.map((item) => (
             <li>
               <a
                 href={item.href}
-                class:list={{ active: isActive(item.href) }}
-                aria-current={isActive(item.href) ? 'page' : undefined}
+                class:list={{ active: item.active }}
+                aria-current={item.active ? 'page' : undefined}
+                {...item.linkAttrs}
               >
                 {item.label}
               </a>
@@ -58,9 +70,9 @@ const brand = SITE.lab.useLabBranding ? SITE.lab.name : SITE.siteName;
   <div id="mobile-menu" role="navigation" aria-label="Mobile navigation" hidden>
     <ul>
       {
-        SITE.nav.map((item) => (
+        navItems.map((item) => (
           <li>
-            <a href={item.href} class:list={{ active: isActive(item.href) }}>
+            <a href={item.href} class:list={{ active: item.active }} {...item.linkAttrs}>
               {item.label}
             </a>
           </li>

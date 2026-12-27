@@ -37,17 +37,18 @@ const fmtDate = (d: Date) =>
         <h1>{SITE.siteName}</h1>
         <p class="hero-tagline">{SITE.tagline}</p>
         <p class="hero-intro">
-          Ph.D. in Computer Science from Hanyang University, working at the
-          intersection of artificial intelligence and cybersecurity. I build
-          machine-learning and LLM-driven systems that detect document-based
-          malware and malicious network traffic — and study how to make those
-          defensive models trustworthy.
+          I am a cybersecurity researcher with a Ph.D. in Computer Science from
+          Hanyang University (2026). My research applies machine learning and
+          deep learning to detecting malicious PDF files and malicious network
+          traffic. I am interested in extending this work to
+          LLM-based detection of non-executable malware and to anomalous
+          behavior in AI agents that process documents.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/research/">Explore Research</a>
           <a class="btn btn-ghost" href="/publications/">Publications</a>
         </div>
-        <p class="hero-meta">{SITE.affiliation}</p>
+        <p class="hero-meta">{SITE.credential}</p>
       </div>
 
       <div class="hero-visual">
@@ -80,7 +81,7 @@ const fmtDate = (d: Date) =>
       <div class="section-head">
         <div>
           <span class="kicker">// Research</span>
-          <h2>Research Areas</h2>
+          <h2>Research Interests</h2>
         </div>
         <a class="see-all" href="/research/">All research →</a>
       </div>
@@ -392,7 +393,7 @@ const fmtDate = (d: Date) =>
   /* ── research area cards ── */
   .area-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.2rem;
   }
   .area-card {
