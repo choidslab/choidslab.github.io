@@ -129,6 +129,9 @@ const brand = SITE.lab.useLabBranding ? SITE.lab.name : SITE.siteName;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     white-space: nowrap;
+    /* never run under the menu, even if space is short */
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   nav ul {
     display: flex;
@@ -194,7 +197,15 @@ const brand = SITE.lab.useLabBranding ? SITE.lab.name : SITE.siteName;
     color: var(--primary);
   }
 
-  @media (max-width: 860px) {
+  /* The full menu (8 items) needs about 970px beside the brand text.
+     Raise both values below if more menu items are added. */
+  @media (min-width: 1001px) {
+    /* a menu left open on a narrow window must not stay on a wide one */
+    #mobile-menu {
+      display: none;
+    }
+  }
+  @media (max-width: 1000px) {
     nav {
       display: none;
     }
